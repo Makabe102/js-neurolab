@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf8f3" id="meta-theme-color" />
+  <meta name="description" content="JS NeuroLab — прискорене вивчення сучасного JavaScript (ES2024+) на основі 7 наукових книг про пам’ять: SM-2 інтервальні картки, Метод Фейнмана, Палац пам’яті, Dual Coding, Interleaving, Помодоро та жива JS-пісочниця." />
+  <title>JS NeuroLab — Швидке вивчення JavaScript за наукою пам’яті</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#studio-main">Перейти до робочої області</a>
+
+  <div class="app-shell">
+    <!-- ==================== LEFT EDITORIAL STUDIO RAIL ==================== -->
+    <aside class="studio-sidebar" aria-label="Навігація та фокус-таймер">
+      <div class="sidebar-brand">
+        <div class="react-orbit-badge html-shield-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="28" height="28" rx="8" stroke="currentColor" stroke-width="2" />
+            <path d="M12.5 17.5H20.5M12.5 22.5H20.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M22.5 14.5L28 20L22.5 25.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <strong class="brand-name">JS NeuroLab</strong>
+          <span class="brand-tag">Вчимо JavaScript × Наука пам’яті</span>
+        </div>
+      </div>
+
+      <!-- Focused vs Diffuse Mode Pomodoro Widget (Barbara Oakley — A Mind for Numbers) -->
+      <section class="pomo-card" aria-label="Таймер Фокус і Розсіяний режим">
+        <div class="pomo-top">
+          <span class="pomo-mode-badge" id="pomo-mode-label">Фокус · 25 хв</span>
+          <div class="pomo-mode-switch">
+            <button type="button" class="pomo-chip active" id="pomo-btn-focus" data-pomo="focus">Фокус</button>
+            <button type="button" class="pomo-chip" id="pomo-btn-diffuse" data-pomo="diffuse">Відпочинок</button>
+          </div>
+        </div>
+        <div class="pomo-clock-row">
+          <strong class="pomo-time" id="pomo-time-display">25:00</strong>
+          <div class="pomo-controls">
+            <button type="button" class="pomo-action-btn" id="pomo-toggle-btn">Старт</button>
+            <button type="button" class="pomo-reset-btn" id="pomo-reset-btn" title="Скинути таймер" aria-label="Скинути таймер">↺</button>
+          </div>
+        </div>
+        <div class="pomo-bar-track">
+          <div class="pomo-bar-fill" id="pomo-bar-fill"></div>
+        </div>
+        <p class="pomo-tip" id="pomo-tip">Чергуй 25 хв фокусу і 5 хв перерви — у розсіяному режимі мозок сам розкладає по поличках замикання та Event Loop.</p>
+      </section>
+
+      <!-- Studio Navigation -->
+      <nav class="rail-nav" role="tablist" aria-label="Студії навчання">
+        <button type="button" class="rail-item active" role="tab" aria-selected="true" data-tab="roadmap">
+          <span class="rail-icon" aria-hidden="true">🗺️</span>
+          <span class="rail-label">Шлях + Схеми</span>
+          <span class="rail-badge" id="badge-roadmap">0/12</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="srs">
+          <span class="rail-icon" aria-hidden="true">🃏</span>
+          <span class="rail-label">Картки (SM-2)</span>
+          <span class="rail-badge rail-badge-hot" id="badge-srs">36</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="feynman">
+          <span class="rail-icon" aria-hidden="true">🧠</span>
+          <span class="rail-label">Метод Фейнмана</span>
+          <span class="rail-badge" id="badge-feynman">0/12</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="palace">
+          <span class="rail-icon" aria-hidden="true">🏛️</span>
+          <span class="rail-label">Палац пам’яті</span>
+          <span class="rail-badge" id="badge-palace">0/6</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="interleave">
+          <span class="rail-icon" aria-hidden="true">⚡</span>
+          <span class="rail-label">Мікс-тренажер</span>
+          <span class="rail-badge" id="badge-interleave">0/30</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="practice">
+          <span class="rail-icon" aria-hidden="true">💻</span>
+          <span class="rail-label">Жива Практика</span>
+          <span class="rail-badge" id="badge-practice">0/12</span>
+        </button>
+        <button type="button" class="rail-item" role="tab" aria-selected="false" data-tab="books">
+          <span class="rail-icon" aria-hidden="true">📚</span>
+          <span class="rail-label">Книги + 14 днів</span>
+          <span class="rail-badge" id="badge-sprint">0/14</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer Utilities -->
+      <div class="sidebar-footer">
+        <button type="button" class="util-btn" id="theme-toggle-btn" title="Перемкнути світлу / темну тему">
+          <span id="theme-toggle-label">Темна тема</span>
+        </button>
+        <div class="util-row">
+          <button type="button" class="util-btn util-btn-sm" id="export-btn">Експорт</button>
+          <label class="util-btn util-btn-sm util-file-btn">
+            Імпорт
+            <input type="file" id="import-input" accept="application/json" hidden />
+          </label>
+          <button type="button" class="util-btn util-btn-sm util-btn-danger" id="reset-btn" title="Скинути прогрес">Скинути</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MOBILE TOP HEADER ==================== -->
+    <header class="mobile-top-bar">
+      <div class="mobile-brand">
+        <span class="mobile-atom" aria-hidden="true">=&gt;</span>
+        <strong>JS NeuroLab</strong>
+      </div>
+      <div class="mobile-top-actions">
+        <button type="button" class="mobile-pomo-pill" id="mobile-pomo-pill" title="Запустити або зупинити фокус-таймер">
+          ⏱ <span id="mobile-pomo-time">25:00</span>
+        </button>
+        <button type="button" class="mobile-icon-btn" id="mobile-theme-btn" aria-label="Перемкнути тему">◐</button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN LEARNING STUDIO ==================== -->
+    <main id="studio-main" class="studio-main">
+      <!-- Top Cognitive Progress Strip -->
+      <section class="neuro-metrics-bar" aria-label="Показники засвоєння">
+        <div class="neuro-stat">
+          <span class="neuro-stat-label">Серія днів</span>
+          <strong id="stat-streak">0 дн.</strong>
+        </div>
+        <div class="neuro-stat">
+          <span class="neuro-stat-label">Індекс пам’яті (SRS)</span>
+          <strong id="stat-retention">0%</strong>
+        </div>
+        <div class="neuro-stat">
+          <span class="neuro-stat-label">У фокусі</span>
+          <strong id="stat-focus-min">0 хв</strong>
+        </div>
+        <div class="neuro-stat neuro-stat-accent">
+          <span class="neuro-stat-label">Досвід (XP)</span>
+          <strong id="stat-xp">0 XP</strong>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 1: ROADMAP + DUAL CODING ==================== -->
+      <section class="studio-panel active" id="panel-roadmap" role="tabpanel" aria-label="Шлях навчання та візуальні схеми">
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill">Chunking · Dual Coding · Elaborative Interrogation</span>
+            <h1>Швидкий шлях до сучасного JavaScript</h1>
+            <p class="studio-lead">
+              Замість нудних підручників на 1000 сторінок кожна тема розбита на компактний «чанк» (8–12 хв) зі <strong>схемою пам’яті, замикань і Event Loop</strong>, живим кодом ES2024+, питанням «Чому це так?» та типовою пасткою.
+            </p>
+          </div>
+          <div class="hero-quick-actions">
+            <button type="button" class="btn-tactile btn-coral" data-jump="srs">Повторити картки (<span id="hero-due-count">36</span>)</button>
+            <button type="button" class="btn-tactile btn-outline" data-jump="practice">Писати JS зараз →</button>
+          </div>
+        </div>
+
+        <div class="phase-filters" id="roadmap-phase-filters" role="group" aria-label="Фільтр фаз JavaScript"></div>
+
+        <div class="roadmap-layout">
+          <div class="chunk-list" id="roadmap-chunk-list" aria-label="Список модулів JavaScript"></div>
+          <article class="paper-card lesson-reader" id="lesson-reader"></article>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 2: SM-2 SPACED REPETITION ==================== -->
+      <section class="studio-panel" id="panel-srs" role="tabpanel" aria-label="Інтервальні картки SM-2" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-teal">Make It Stick · Крива забування Еббінгауза · Алгоритм SM-2</span>
+            <h1>Інтервальні картки (Spaced Repetition)</h1>
+            <p class="studio-lead">
+              Алгоритм <strong>SM-2</strong> (як у Anki) повертає кожне правило JS — від замикань і <code>this</code> до <code>Promise.allSettled</code> та Microtasks — рівно в момент, коли мозок починає його забувати. Спочатку згадай, переверни (<kbd>Пробіл</kbd>) і оціни (<kbd>1</kbd>–<kbd>4</kbd>).
+            </p>
+          </div>
+          <div class="srs-kpi-group">
+            <div class="srs-kpi"><span class="muted-xs">На сьогодні</span><strong id="srs-due-num">36</strong></div>
+            <div class="srs-kpi"><span class="muted-xs">У процесі</span><strong id="srs-learning-num">0</strong></div>
+            <div class="srs-kpi"><span class="muted-xs">У довгій пам’яті</span><strong id="srs-mastered-num">0</strong></div>
+          </div>
+        </div>
+
+        <div class="srs-stage">
+          <div class="srs-card-scene" id="srs-card-scene">
+            <div class="srs-flip-card" id="srs-flip-card" tabindex="0" role="button" aria-label="Перевернути картку">
+              <div class="srs-face srs-front">
+                <div class="srs-face-top">
+                  <span class="pill-soft" id="srs-card-topic">Основи</span>
+                  <span class="muted-xs" id="srs-card-meta">Нова картка</span>
+                </div>
+                <h2 class="srs-question" id="srs-card-front">Завантаження картки...</h2>
+                <span class="srs-flip-hint">Натисніть на картку або <kbd>Пробіл</kbd>, щоб перевірити себе</span>
+              </div>
+              <div class="srs-face srs-back">
+                <div class="srs-face-top">
+                  <span class="pill-soft pill-teal">Точна відповідь</span>
+                  <span class="muted-xs" id="srs-card-back-topic">Основи</span>
+                </div>
+                <p class="srs-answer" id="srs-card-back"></p>
+                <span class="srs-flip-hint">Оцініть, наскільки легко ви це згадали:</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="srs-done-box paper-card" id="srs-done-box" hidden>
+            <h2>Усі картки на сьогодні повторено! 🎉</h2>
+            <p>Ваш мозок закріпив сьогоднішню порцію JavaScript. Нові інтервали заплановано автоматично, або ви можете потренувати всю колоду достроково.</p>
+            <button type="button" class="btn-tactile btn-coral" id="srs-practice-all-btn">Потренувати всю колоду ще раз</button>
+          </div>
+
+          <div class="srs-rating-bar" id="srs-rating-bar">
+            <button type="button" class="rate-btn rate-again" data-rate="1">
+              <strong>1 · Знову</strong>
+              <small id="rate-hint-1">10 хв</small>
+            </button>
+            <button type="button" class="rate-btn rate-hard" data-rate="2">
+              <strong>2 · Важко</strong>
+              <small id="rate-hint-2">1 день</small>
+            </button>
+            <button type="button" class="rate-btn rate-good" data-rate="3">
+              <strong>3 · Добре</strong>
+              <small id="rate-hint-3">1 день</small>
+            </button>
+            <button type="button" class="rate-btn rate-easy" data-rate="4">
+              <strong>4 · Легко</strong>
+              <small id="rate-hint-4">4 дні</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 3: FEYNMAN TECHNIQUE ==================== -->
+      <section class="studio-panel" id="panel-feynman" role="tabpanel" aria-label="Студія Методу Фейнмана" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-ochre">Метод Річарда Фейнмана · Самопояснення без жаргону</span>
+            <h1>Поясни просто — і зрозумієш назавжди</h1>
+            <p class="studio-lead">
+              «Якщо ти не можеш пояснити тему просто, ти її ще не зрозумів». Поясніть механізм JavaScript своїми словами без підглядання — аналізатор миттєво покаже розкриті опори та прогалини.
+            </p>
+          </div>
+        </div>
+
+        <div class="feynman-layout">
+          <div class="feynman-topic-list" id="feynman-topic-list" aria-label="Теми Фейнмана"></div>
+
+          <article class="paper-card feynman-workspace">
+            <div class="feynman-head">
+              <span class="pill-soft" id="feynman-level-badge">База</span>
+              <span class="feynman-best-score" id="feynman-best-score">Найкращий результат: —</span>
+            </div>
+            <h2 id="feynman-topic-title">Оберіть тему</h2>
+            <p class="feynman-prompt" id="feynman-topic-prompt"></p>
+
+            <label class="field-label" for="feynman-textarea">Ваше пояснення своїми словами (2–5 простих речень):</label>
+            <textarea
+              id="feynman-textarea"
+              class="feynman-textarea"
+              rows="6"
+              placeholder="Поясніть так, ніби розповідаєте другу, який вперше побачив JavaScript..."
+            ></textarea>
+
+            <div class="feynman-actions">
+              <button type="button" class="btn-tactile btn-coral" id="feynman-analyze-btn">Перевірити прогалини</button>
+              <button type="button" class="btn-tactile btn-outline" id="feynman-reveal-btn">Показати еталон Фейнмана</button>
+            </div>
+
+            <div class="feynman-report" id="feynman-report" hidden>
+              <div class="feynman-score-row">
+                <strong class="feynman-score-big" id="feynman-score-num">0%</strong>
+                <p id="feynman-verdict"></p>
+              </div>
+              <div class="feynman-concepts-grid">
+                <div>
+                  <h4 class="text-teal">✓ Розкриті ідеї</h4>
+                  <ul class="concept-list" id="feynman-matched-list"></ul>
+                </div>
+                <div>
+                  <h4 class="text-coral">○ Прогалини (додай у пояснення)</h4>
+                  <ul class="concept-list" id="feynman-missed-list"></ul>
+                </div>
+              </div>
+              <p class="jargon-note" id="feynman-jargon-note" hidden></p>
+            </div>
+
+            <div class="feynman-model-box" id="feynman-model-box" hidden>
+              <h4>Еталонне пояснення «як для 12-річного»:</h4>
+              <p id="feynman-model-text"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 4: MEMORY PALACE (METHOD OF LOCI) ==================== -->
+      <section class="studio-panel" id="panel-palace" role="tabpanel" aria-label="Палац пам’яті JavaScript" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-ochre">Moonwalking with Einstein · Метод Локусів (Просторова пам’ять)</span>
+            <h1>6-кімнатний Палац пам’яті JavaScript</h1>
+            <p class="studio-lead">
+              Пройдіть 6 кімнат лабораторії JS: кожна кімната закріплює яскравий образ для примітивів і посилань, замикань, масивів, прототипів, Event Loop і DOM/Fetch. Закрийте очі, уявіть об’єкти — і пройдіть тест кімнати!
+            </p>
+          </div>
+        </div>
+
+        <div class="palace-floorplan" id="palace-floorplan" aria-label="План кімнат Палацу пам’яті"></div>
+
+        <article class="paper-card palace-detail" id="palace-detail"></article>
+      </section>
+
+      <!-- ==================== STUDIO 5: INTERLEAVING + ACTIVE RECALL ==================== -->
+      <section class="studio-panel" id="panel-interleave" role="tabpanel" aria-label="Мікс-тренажер Interleaving" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill">Make It Stick · Interleaving + Metacognitive Calibration</span>
+            <h1>Мікс-тренажер (Перемішування тем)</h1>
+            <p class="studio-lead">
+              Тренажер навмисно перемішує <strong>пошук JS-багів, передбачення виводу <code>console.log</code>, вибір методу та Асинхронність / ES2024+</strong> (Event Loop, <code>Promise.allSettled</code>, <code>toSorted</code>, <code>structuredClone</code>).
+            </p>
+          </div>
+          <div class="drill-mode-group">
+            <button type="button" class="pill-btn active" data-drill-filter="mix">Розумний мікс (30)</button>
+            <button type="button" class="pill-btn" data-drill-filter="async-modern">Async & ES2024+</button>
+            <button type="button" class="pill-btn" data-drill-filter="mistakes">Мої помилки (<span id="drill-mistakes-cnt">0</span>)</button>
+          </div>
+        </div>
+
+        <article class="paper-card drill-card" id="drill-card">
+          <div class="drill-top-row">
+            <div class="drill-badges">
+              <span class="pill-soft" id="drill-type-badge">Що виведе?</span>
+              <span class="pill-soft pill-teal" id="drill-topic-badge">Event Loop</span>
+            </div>
+            <span class="muted-xs" id="drill-progress-text">Опановано: 0 / 30</span>
+          </div>
+
+          <h2 class="drill-question" id="drill-question">Завантаження...</h2>
+          <pre class="studio-code-block" id="drill-code" hidden><code></code></pre>
+
+          <div class="confidence-strip" id="confidence-strip">
+            <span>Наскільки ти впевнений перед відповіддю?</span>
+            <div class="confidence-btns">
+              <button type="button" class="conf-btn active" data-conf="sure">Впевнений</button>
+              <button type="button" class="conf-btn" data-conf="guess">Сумніваюсь</button>
+            </div>
+          </div>
+
+          <div class="drill-options" id="drill-options"></div>
+
+          <div class="drill-feedback" id="drill-feedback" hidden>
+            <div class="drill-fb-head" id="drill-fb-head"></div>
+            <p id="drill-fb-text"></p>
+            <button type="button" class="btn-tactile btn-coral" id="drill-next-btn">Наступне змішане питання →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================== STUDIO 6: BLANK-PAGE LIVE JS PRACTICE ==================== -->
+      <section class="studio-panel" id="panel-practice" role="tabpanel" aria-label="Жива JS-Практика" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-teal">Ultralearning Directness · Blank-Page Coding · Live ES2024+ Runtime</span>
+            <h1>Жива Практика: Пиши сучасний JS із нуля</h1>
+            <p class="studio-lead">
+              Реальний JavaScript-редактор із миттєвим запуском у живій консолі (синхронні та <code>async</code> функції, замикання, класи, проміси) й автоматичними юніт-тестами поведінки.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-selector-bar" id="lab-selector-bar" aria-label="Вибір практичної лаби"></div>
+
+        <article class="paper-card lab-brief">
+          <div class="lab-brief-top">
+            <span class="pill-soft" id="lab-phase-badge">Фаза 1</span>
+            <span class="pill-soft pill-teal" id="lab-method-badge">Directness</span>
+          </div>
+          <h2 id="lab-title">Завантаження лаби...</h2>
+          <p id="lab-desc"></p>
+        </article>
+
+        <div class="lab-workspace">
+          <div class="paper-card lab-editor-card">
+            <div class="lab-pane-head">
+              <span class="mono-title">solution.js</span>
+              <div class="lab-head-actions">
+                <button type="button" class="mini-btn" id="lab-run-btn">▶ Запустити</button>
+                <button type="button" class="mini-btn" id="lab-hint-btn">Підказка</button>
+                <button type="button" class="mini-btn" id="lab-reset-btn">Скинути</button>
+                <button type="button" class="mini-btn" id="lab-solution-btn">Зразок</button>
+              </div>
+            </div>
+
+            <div class="lab-hint-box" id="lab-hint-box" hidden></div>
+
+            <div class="jsx-snip-bar" id="jsx-snip-bar" aria-label="Швидка вставка JS-конструкцій">
+              <button type="button" class="jsx-snip" data-ins="const  = () => {\n  \n};">=&gt;</button>
+              <button type="button" class="jsx-snip" data-ins=".filter((x) => ).map((x) => )">filter+map</button>
+              <button type="button" class="jsx-snip" data-ins=".reduce((acc, item) => {\n  return acc;\n}, {})">reduce</button>
+              <button type="button" class="jsx-snip" data-ins="new Map()">Map</button>
+              <button type="button" class="jsx-snip" data-ins="await Promise.all([])">Promise.all</button>
+              <button type="button" class="jsx-snip" data-ins="try {\n  \n} catch (err) {\n  \n}">try/catch</button>
+              <button type="button" class="jsx-snip" data-ins="console.log()">console.log</button>
+            </div>
+
+            <textarea
+              id="lab-editor"
+              class="lab-editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="Редактор JavaScript коду"
+            ></textarea>
+
+            <div class="lab-editor-foot">
+              <span class="muted-xs">Ctrl+Enter — перевірити · Підтримує async/await, класи, Map/Set і console.log</span>
+              <button type="button" class="btn-tactile btn-coral" id="lab-check-btn">Перевірити код (+30 XP)</button>
+            </div>
+          </div>
+
+          <div class="lab-right-col">
+            <div class="paper-card lab-preview-card">
+              <div class="lab-pane-head">
+                <span class="mono-title">Жива консоль і результат демо-виклику</span>
+                <span class="live-dot-label"><i class="live-dot"></i> Live JS</span>
+              </div>
+              <div class="live-preview-stage js-console-stage" id="lab-live-preview"></div>
+            </div>
+
+            <div class="paper-card lab-checks-card">
+              <div class="lab-pane-head">
+                <span class="mono-title">Автотести поведінки (Sync & Async)</span>
+                <strong class="checks-counter" id="lab-checks-counter">0 / 0</strong>
+              </div>
+              <ul class="lab-checks-list" id="lab-checks-list"></ul>
+              <div class="lab-pass-banner" id="lab-pass-banner" hidden>
+                <strong>Лабу пройдено! 🎉</strong>
+                <button type="button" class="btn-tactile btn-teal" id="lab-next-btn">Наступна лаба →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STUDIO 7: MEMORY BOOKS & 14-DAY SPRINT ==================== -->
+      <section class="studio-panel" id="panel-books" role="tabpanel" aria-label="Наука пам’яті та 14-денний спринт" hidden>
+        <div class="studio-hero">
+          <div>
+            <span class="method-pill method-pill-ochre">7 найкращих книг із нейробіології, пам’яті та швидкого навчання</span>
+            <h1>Науковий фундамент цього сайту</h1>
+            <p class="studio-lead">
+              Кожен інструмент у <strong>JS NeuroLab</strong> побудовано на перевірених дослідженнях пам’яті. Натисніть кнопку на будь-якій книзі, щоб одразу застосувати її метод для прискореного вивчення JavaScript.
+            </p>
+          </div>
+        </div>
+
+        <div class="books-grid" id="books-grid"></div>
+
+        <section class="paper-card sprint-section">
+          <div class="sprint-head">
+            <div>
+              <span class="method-pill method-pill-teal">Atomic Habits + Ultralearning</span>
+              <h2>14-денний план швидкого вивчення JavaScript</h2>
+              <p class="muted-text">Виконуйте по 1 дню (45–60 хв у режимі 2× Помодоро), відмічайте галочкою — за 2 тижні ви впевнено володітимете замиканнями, масивами, класами, асинхронністю та Event Loop.</p>
+            </div>
+            <strong class="sprint-progress-pill" id="sprint-progress-pill">0 / 14 днів</strong>
+          </div>
+          <div class="sprint-list" id="sprint-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Мобільна навігація">
+    <button type="button" class="dock-btn active" data-tab="roadmap"><span>🗺️</span><small>Шлях</small></button>
+    <button type="button" class="dock-btn" data-tab="srs"><span>🃏</span><small>Картки</small></button>
+    <button type="button" class="dock-btn" data-tab="feynman"><span>🧠</span><small>Фейнман</small></button>
+    <button type="button" class="dock-btn" data-tab="palace"><span>🏛️</span><small>Палац</small></button>
+    <button type="button" class="dock-btn" data-tab="interleave"><span>⚡</span><small>Мікс</small></button>
+    <button type="button" class="dock-btn" data-tab="practice"><span>💻</span><small>Код</small></button>
+    <button type="button" class="dock-btn" data-tab="books"><span>📚</span><small>Книги</small></button>
+  </nav>
+
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script defer src="js/books-data.js"></script>
+  <script defer src="js/lessons-data.js"></script>
+  <script defer src="js/srs-data.js"></script>
+  <script defer src="js/js-sandbox.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
